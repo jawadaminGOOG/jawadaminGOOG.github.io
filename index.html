@@ -6,6 +6,8 @@
 <title>Jawad Amin · AI Infrastructure</title>
 <meta name="description" content="Jawad Amin, Customer Engineer at Google (AI Infrastructure): TPU inference recipes, benchmarks, talks and engineering notes.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -27,9 +29,9 @@ a{color:var(--color-text)}a:hover{color:var(--color-accent-700)}
 
 <sc-if value="{{ isGallery }}" hint-placeholder-val="{{ true }}">
 <div data-screen-label="Landing" style="min-height:100vh;display:flex;flex-direction:column;animation:fadein .45s ease both">
-  <header style="width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:{{ topPad }}">
+  <header style="width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:{{ topPad }}">
     <span style="font:400 19px/1 var(--font-heading)">Jawad Amin</span>
-    <div style="display:flex;gap:16px"><a href="https://github.com/jawadaminGOOG" style="font-size:14px;text-decoration:none">GitHub</a><a href="https://ca.linkedin.com/in/jawadamin" style="font-size:14px;text-decoration:none">LinkedIn</a></div>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px"><a href="ukiyo/" style="display:inline-flex;align-items:center;font:400 12px/1 'Silkscreen',monospace;padding:4px 8px;margin-right:2px;border-radius:0;background:#faf5e9;border:1.5px solid #2a2723;box-shadow:2px 2px 0 #2a2723;color:#2a2723;text-decoration:none;white-space:nowrap;transition:background .15s, color .15s, transform .1s, box-shadow .1s" style-hover="background:#c4513a;color:#faf5e9" style-active="transform:translate(1px,1px);box-shadow:1px 1px 0 #2a2723">Play Ukiyo!</a><a href="https://github.com/jawadaminGOOG" style="font-size:14px;line-height:1;text-decoration:none">GitHub</a><a href="https://ca.linkedin.com/in/jawadamin" style="font-size:14px;line-height:1;text-decoration:none">LinkedIn</a></div>
   </header>
   <sc-if value="{{ introW }}" hint-placeholder-val="{{ true }}">
     <div style="width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;position:relative;display:grid;grid-template-columns:{{ wadaCols }};align-items:end;gap:36px 64px;padding:{{ introPad }}">
