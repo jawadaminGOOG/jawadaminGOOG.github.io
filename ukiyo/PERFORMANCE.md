@@ -71,6 +71,26 @@ No long tasks (over 50 ms) happened during play at any slowdown. Before tuning, 
 
 Starting to row or walk costs at most 18 ms at 6×, once, as the next stretch of water is drawn.
 
+## 6. The nushi
+
+The lake spirits are the heaviest thing the game draws: their bodies are rasterised live, pixel by pixel, from a chain of up to 44 segments. Each spirit was measured at the moments it is largest on screen (passing under the float, and risen beside the page), on an iPhone 13-sized view, against the empty lake. Frame cost is update plus draw, averaged over 150 frames. Garbage is heap growth over 300 frames with no collection in between.
+
+| | Frame cost at 6× slowdown, before → after | Garbage per 300 frames, before → after |
+| --- | --- | --- |
+| Empty lake | 0.5 ms | 1.6–3.8 MB |
+| Great Carp (page) | 8.4 → 6.6 ms | 52 → 2.8 MB |
+| Kappa (a sprite) | 2.2 → 2.3 ms | 1.8 → 2.0 MB |
+| Dragon (risen) | 8.4 → 4.8 ms | 56 → 2.9 MB |
+| White Serpent (page) | 9.6 → 4.7 ms | 82 → 3.0 MB |
+| Catfish (page) | 5.9 → 3.8 ms | 16 → 4.0 MB |
+
+The real frame rate held 60 fps in every case, at 1×, 4× and 6× slowdown. With the dragon passing at 6×, frames over 20 ms fell from 13 in 120 to none.
+
+What was tuned:
+- **No allocation per frame.** The distance, shading and pixel buffers, and the image the body is painted into, are kept and reused. Before, they were made afresh every frame.
+- **No boxed numbers in the pixel loops.** `Math.hypot` became a plain square root, the bounds loop no longer runs in a closure, and the angle's sine and cosine are worked out once per frame instead of once per pixel. That one change removed almost all of the garbage.
+- **Same picture.** The old and new body code were run side by side on identical input for every spirit, phase and fade level: not one pixel differs.
+
 ## What was tuned
 
 - **Idle warm-up.** Log sprites, sketch icons and the reverb hall are prepared during idle moments after the menu appears.

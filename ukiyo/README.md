@@ -6,6 +6,8 @@ A calm pixel-art fishing game in one HTML file. Swipe up to cast, tap to hook, h
 
 It adapts to the screen. Phones get a tall, narrow pond. On iPads and desktop browsers the water widens to fill the screen, with more fish, a longer reach and larger controls. With a mouse, the hints say "drag" and "click", and the keyboard works too: space, arrow keys, 1–3 for bait, Esc for the menu.
 
+The scene is drawn at a small size and scaled up with hard pixel edges. Every round shape in the scenery (tree shadows, shore stones, the misty trees of Misty Lake, islands, the garden) is filled as a stepped pixel shape rather than a smooth circle, so nothing in the scene looks blurred next to the pixel art. Only moving mist and light are left soft on purpose.
+
 ## Files
 
 | File | What it is |
@@ -15,6 +17,7 @@ It adapts to the screen. Phones get a tall, narrow pond. On iPads and desktop br
 | `sw.js` | The service worker. It caches the game so it loads instantly and works offline. |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | Home-screen icons (iOS, Android). |
 | `PERFORMANCE.md` | How the game was performance-tested, the results, and what was tuned. |
+| `press/` | Screenshots of the Dragon of the Tides for marketing. Not needed to run the game. |
 
 ## Hosting it on your own site
 
@@ -24,7 +27,7 @@ It adapts to the screen. Phones get a tall, narrow pond. On iPads and desktop br
 
 ### When you update the game
 
-Change `VERSION` in `sw.js` (for example `pp-v47` → `pp-v48`) whenever you upload a new `index.html`. Returning players get the cached copy instantly and the new version in the background. They see it on their next visit.
+Change `VERSION` in `sw.js` (for example `pp-v49` → `pp-v50`) whenever you upload a new `index.html`. Returning players get the cached copy instantly and the new version in the background. They see it on their next visit.
 
 ## Sound
 
@@ -71,6 +74,13 @@ The garden has its own continuous music: a slow koto song over a quiet shō dron
     | Swift River | the Hayakawa | Tanabata, the kawauso, Kintarō, the *Hōjōki* |
     | Mountain Tarn | the springs at Fuji's foot | yamabiko, the mountain god, the blossom goddess, the elixir burned on the summit |
 
+  - **The nushi.** Old belief says every water has a master, a creature older than the fish. Once on each trip, at one stop, the water goes dark and glassy, the ambient sound falls away, fish scatter, and a shape far larger than any fish passes under the float. The bottom hint says only "something is here · be still". The test is the opposite of fishing: do not reel. Holding to reel, or swiping, sends it back into the deep with "be still" (quick taps are forgiven), and it returns on a later cast; the cast it interrupted is given back. Stay still and it rises between the float and the dock, facing the angler, the cat says something knowing, and a story page (set low on the screen so the creature stays in view) tells what it says. Pages are kept short, and on small phones the page uses smaller type and, if it must, scrolls, rather than climb over the creature's head. Every one of them knew Father, and each tells him something about Father he never knew, picking up a thread the road already left loose. It leaves a totem and sinks away, and he answers in his bubble. The garden keeps each fact beside its totem. If the creel fills before it has come, the stop waits ("stay a while · the water is not finished"); after three scares it lets the stop end and waits for the next journey. Met once per journey; after the totem is kept, later journeys bring a short "Still here. Good." The five:
+    - Trip 1, Misty Lake: **the Great Carp of the Mist**, gold, longer than the boat, with a forked tail and eyes like rice bowls. It tells him Father could not swim: it once held him up until the ferry came, and that is why he never let anyone raise the sail (he always said it was for the mist). Leaves a **carp scale**: bigger fish.
+    - Trip 2, Firefly Canal: **a kappa**, who bows back and spills the water from its dish. The coin Father left on the canal wall every summer was never for the goddess: as a boy he stole cucumbers from her shrine, and paid the kappa back a coin a summer for the rest of his life. Leaves a **holed stone**: new faces on the dock (a wandering monk, a court poet with a black cap and a mountain hermit in white, each with their own words; the poet leaves a short poem, the hermit a fishing tip).
+    - Trip 3, Harbour Pier: **the Dragon of the Tides**, horned and whiskered, with white spines longer than the pier. At sixteen Father ran away on a boat bound for the far islands; the dragon sent a little storm to turn it back, and on that pier a fish-wife's daughter brought him a towel and laughed at him. He married her. Leaves a **sea pearl**: the dragon's flute, a high bamboo flute that sometimes answers the place's own music.
+    - Trip 4, Lantern Lake at night: **a white serpent** that coils among the lanterns and glows. The dock lantern that "somebody" kept lighting from the second trip on: the winter he was dying, Father paid the lantern keeper a year of dried fish to light it once his son had walked the road. Leaves a **white skin**: shy animals come more often, and two new ones appear only to its keeper, a White Fox and a White Heron (each with a memory of Father).
+    - Trip 5, Mountain Tarn: **the Catfish Under the Mountain**, broad as an ox cart, with long whiskers; stones click on the shore as it rises. "Now you know the way" was never Father's own: his father said it to him on that rock, and his father before that, and each thought he had made it up. Leaves a **long whisker**: slower time, a wider moment to hook.
+    The creatures are drawn live as hard-edged pixel art: a chain of body segments, shaded from the upper left, with scales, spines or mottling, and faces, fins, horns and whiskers drawn on top; under the water they are one soft dark shape. Totems live in the tackle box under Totems. The three that change the world (stone, pearl, skin) are always on. The two that touch the score (scale, whisker) are carried one at a time: tap one to carry it, tap again to put it down. They never apply to the daily water, so its scores stay fair. The garden lists every totem kept, where it came from and what it does. Totems survive Start a new journey, like pages and keepsakes, and travel in save links.
   - **Today's water.** A daily challenge with the same spot, weather and fish line-up for everyone that day. Each day is a slice of Tabi: one stop from the second, third or fourth trip, with that stop's opening and difficulty. A win keeps its page for the road. It has a day streak and a shareable emoji result.
   - **A living calendar.** The water follows the player's real season and clock. Each spot has a visitor for every season (spring blossom, summer, autumn leaves, winter snow). Dawn and dusk bring big fish up, and late at night the day spots go dark. The hemisphere is guessed from the time zone. For testing, add `?season=spring&time=dusk` to the URL.
   - **The fish log** is a quiet table of contents: Almanac, one line per place with its count, then Legends, Sketchbook, Letters and haiku. The Tabi journal lives in the garden instead. Tap a heading to fold it open. The place you are fishing opens by itself, and the log remembers what you left open.
